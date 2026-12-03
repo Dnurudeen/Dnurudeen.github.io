@@ -1,28 +1,29 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <title>
-      Nurudeen O. Daniju | Senior Backend Developer | PHP, Laravel, Python
+      Nurudeen O. Daniju | Full-Stack Software Engineer · Backend &amp;
+      Platform (Laravel, Python, Kubernetes)
     </title>
     <meta
       name="description"
-      content="Senior Fullstack Developer (Backend Heavy) with 5+ years experience. Specializing in PHP/Laravel, Python, and scalable web solutions. Based in Lagos, Nigeria."
+      content="Full-Stack Software Engineer (backend & platform) with 6+ years building multi-tenant SaaS, fintech ledgers, AI pipelines and real-time systems with Laravel, Python/FastAPI, Next.js, Docker, Kubernetes and CI/CD. Based in Lagos, Nigeria."
     />
     <meta
       name="keywords"
-      content="Backend Developer, PHP Developer, Laravel Developer, Python Developer, Fullstack Developer, Lagos, Nigeria, Web Developer"
+      content="Backend Engineer, Full-Stack Engineer, Platform Engineer, Laravel, PHP, Python, FastAPI, Next.js, React, TypeScript, Docker, Kubernetes, DevOps, CI/CD, GitHub Actions, DigitalOcean, AWS, Lagos, Nigeria, Remote"
     />
-    <meta name="author" content="Daniju Nurudeen O." />
+    <meta name="author" content="Nurudeen O. Daniju" />
     <meta
       property="og:title"
-      content="Nurudeen O. Daniju | Senior Backend Developer"
+      content="Nurudeen O. Daniju | Full-Stack Software Engineer · Backend & Platform"
     />
     <meta
       property="og:description"
-      content="Senior Fullstack Developer specializing in PHP/Laravel, Python, and scalable backend solutions."
+      content="Multi-tenant SaaS, fintech ledgers, AI pipelines and real-time systems, shipped on Docker, Kubernetes and CI/CD."
     />
     <meta property="og:image" content="assets/images/Deen003-hd.png" />
     <meta property="og:url" content="https://dnurudeen.github.io/" />
@@ -30,12 +31,13 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Nurudeen O. Daniju | Senior Backend Developer"
+      content="Nurudeen O. Daniju | Full-Stack Software Engineer · Backend & Platform"
     />
     <meta
       name="twitter:description"
-      content="Senior Fullstack Developer specialising in PHP/Laravel, Python, and scalable backend solutions."
+      content="Multi-tenant SaaS, fintech ledgers, AI pipelines and real-time systems, shipped on Docker, Kubernetes and CI/CD."
     />
+    <meta name="theme-color" content="#0b0f14" />
     <link
       rel="shortcut icon"
       href="assets/images/Deen003-hd.png"
@@ -44,7 +46,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <link
@@ -58,33 +60,38 @@
     />
     <script>
       (function () {
-        var savedTheme = localStorage.getItem("theme");
-        if (savedTheme) {
-          document.documentElement.setAttribute("data-theme", savedTheme);
-        } else {
-          var prefersDark = window.matchMedia(
-            "(prefers-color-scheme: dark)",
-          ).matches;
-          document.documentElement.setAttribute(
-            "data-theme",
-            prefersDark ? "dark" : "light",
-          );
-        }
+        var root = document.documentElement;
+        root.classList.add("js");
+        var saved = null;
+        try {
+          saved = localStorage.getItem("theme");
+        } catch (e) {}
+        root.setAttribute("data-theme", saved === "light" ? "light" : "dark");
       })();
     </script>
   </head>
   <body>
-    <nav class="navbar">
+    <!-- ================= NAV ================= -->
+    <nav class="navbar" aria-label="Primary">
       <div class="navbar-content">
-        <a href="#" class="logo">N.Daniju</a>
+        <a href="#home" class="logo"
+          ><span class="prompt">~/</span>nurudeen<span class="cursor"></span
+        ></a>
         <ul class="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#about">about</a></li>
+          <li><a href="#experience">experience</a></li>
+          <li><a href="#systems">systems</a></li>
+          <li><a href="#stack">stack</a></li>
+          <li><a href="#contact">contact</a></li>
         </ul>
         <div class="nav-actions">
-          <button class="theme-toggle" aria-label="Toggle theme">
+          <a
+            href="assets/files/Nurudeen-Daniju-CV.pdf"
+            class="btn btn-ghost btn-sm nav-cv"
+            download
+            ><i class="fa-solid fa-download"></i> cv.pdf</a
+          >
+          <button class="theme-toggle" aria-label="Toggle colour theme">
             <svg
               class="sun-icon"
               xmlns="http://www.w3.org/2000/svg"
@@ -115,1024 +122,1282 @@
             </svg>
           </button>
           <button class="mobile-menu-btn" aria-label="Toggle menu">
-            <span></span>
-            <span></span>
-            <span></span>
+            <span></span><span></span><span></span>
           </button>
         </div>
       </div>
     </nav>
-    <section class="hero" id="home">
+
+    <!-- ================= HERO ================= -->
+    <header class="hero" id="home">
       <div class="container">
         <div class="hero-content">
           <div class="hero-text">
-            <div class="hero-badge">
+            <div class="hero-status">
               <span class="status-dot"></span>
-              Available for full-time, part-time, and freelance work
+              Open to full-time, part-time &amp; contract roles · Remote
             </div>
-            <h1>Hi, I am <span class="highlight">Nurudeen Daniju</span></h1>
+            <h1>Nurudeen O. Daniju</h1>
+            <p class="hero-role">
+              Full-Stack Software Engineer <span class="sep">//</span> Backend
+              &amp; Platform
+            </p>
             <p class="hero-description">
-              A <strong>Senior Backend Developer</strong> with 5+ years of
-              experience crafting robust, scalable web solutions. Specializing
-              in PHP/Laravel with expertise in Python and modern JavaScript
-              frameworks.
+              I design and ship production systems end to end:
+              <strong>multi-tenant SaaS</strong>,
+              <strong>payment &amp; ledger backends</strong>,
+              <strong>AI pipelines</strong> and
+              <strong>real-time services</strong>. Laravel and Python/FastAPI
+              on the server, React/Next.js on the client, containerised and
+              deployed to <strong>Kubernetes</strong> through CI/CD.
             </p>
             <div class="hero-cta">
-              <a href="mailto:danijunurdeen@gmail.com" class="btn btn-primary">
-                <i class="fa-solid fa-envelope"></i>
-                Hire Me
-              </a>
-              <a href="#projects" class="btn btn-secondary">
-                <i class="fa-solid fa-briefcase"></i>
-                View Projects
-              </a>
+              <a href="#systems" class="btn btn-primary"
+                ><i class="fa-solid fa-diagram-project"></i> View systems</a
+              >
+              <a
+                href="assets/files/Nurudeen-Daniju-CV.pdf"
+                class="btn btn-ghost"
+                download
+                ><i class="fa-solid fa-file-arrow-down"></i> Download CV</a
+              >
+              <a
+                href="https://github.com/Dnurudeen"
+                target="_blank"
+                rel="noopener"
+                class="btn btn-ghost"
+                ><i class="fa-brands fa-github"></i> GitHub</a
+              >
             </div>
-            <div class="hero-tech-stack">
-              <span>Tech Stack:</span>
-              <div class="tech-icons">
-                <div class="tech-icon" title="PHP">
-                  <i class="fa-brands fa-php"></i>
-                </div>
-                <div class="tech-icon" title="Laravel">
-                  <i class="fa-brands fa-laravel"></i>
-                </div>
-                <div class="tech-icon" title="Python">
-                  <i class="fa-brands fa-python"></i>
-                </div>
-                <div class="tech-icon" title="JavaScript">
-                  <i class="fa-brands fa-js"></i>
-                </div>
-                <div class="tech-icon" title="Docker">
-                  <i class="fa-brands fa-docker"></i>
-                </div>
-                <div class="tech-icon" title="AWS">
-                  <i class="fa-brands fa-aws"></i>
-                </div>
-              </div>
+            <div class="hero-meta">
+              <span><i class="fa-solid fa-location-dot"></i>Lagos, Nigeria (UTC+1)</span>
+              <span><i class="fa-solid fa-code-branch"></i>6+ years in production</span>
             </div>
           </div>
-          <div class="hero-image">
-            <div class="hero-image-wrapper">
-              <img
-                src="assets/images/Deen003.jpeg"
-                alt="Nurudeen Daniju - Backend Developer"
-              />
+
+          <div class="terminal" aria-label="Terminal summary">
+            <div class="terminal-bar">
+              <span class="dot"></span><span class="dot"></span
+              ><span class="dot"></span>
+              <span class="title">nurudeen@platform: ~</span>
+            </div>
+            <div class="terminal-body" id="terminal">
+<div class="line cmd"><span class="t-prompt">➜</span> <span class="t-path">~</span> <span class="t-cmd">whoami</span></div>
+<div class="line">nurudeen-daniju · full-stack engineer (backend &amp; platform)</div>
+<div class="line cmd"><span class="t-prompt">➜</span> <span class="t-path">~</span> <span class="t-cmd">cat stack.yaml</span></div>
+<div class="line"><span class="t-key">backend:</span>  [laravel, fastapi, node]</div>
+<div class="line"><span class="t-key">frontend:</span> [react, next.js, typescript]</div>
+<div class="line"><span class="t-key">data:</span>     [mysql, postgres, redis, timescaledb]</div>
+<div class="line"><span class="t-key">infra:</span>    [docker, kubernetes, github-actions, do, aws]</div>
+<div class="line cmd"><span class="t-prompt">➜</span> <span class="t-path">~</span> <span class="t-cmd">kubectl get deploy -n factory23</span></div>
+<div class="line"><span class="t-head">NAME            READY   STATUS</span></div>
+<div class="line">backend         <span class="t-ok">ok</span>      <span class="t-ok">Running</span></div>
+<div class="line">queue-worker    <span class="t-ok">ok</span>      <span class="t-ok">Running</span></div>
+<div class="line">realtime-ws     <span class="t-ok">ok</span>      <span class="t-ok">Running</span></div>
+<div class="line">scheduler       <span class="t-ok">ok</span>      <span class="t-ok">Running</span></div>
+<div class="line cmd"><span class="t-prompt">➜</span> <span class="t-path">~</span> <span class="t-cmd">echo $FOCUS</span></div>
+<div class="line"><span class="t-dim">reliable APIs · clean data models · boring deploys</span></div>
+<div class="line last"><span class="t-prompt">➜</span> <span class="t-path">~</span> <span class="t-cursor"></span></div>
             </div>
           </div>
         </div>
       </div>
+    </header>
+
+    <!-- ================= IMPACT ================= -->
+    <section class="impact" aria-label="Impact">
+      <div class="container">
+        <div class="impact-grid">
+          <div class="impact-item">
+            <div class="number counter" data-target="6" data-suffix="+">6+</div>
+            <div class="label">years shipping production software</div>
+          </div>
+          <div class="impact-item">
+            <div class="number counter" data-target="6000" data-suffix="+">
+              6,000+
+            </div>
+            <div class="label">req/s sustained by APIs I built</div>
+          </div>
+          <div class="impact-item">
+            <div class="number counter" data-target="40" data-suffix="%">40%</div>
+            <div class="label">API latency reduction via caching &amp; query work</div>
+          </div>
+          <div class="impact-item">
+            <div class="number counter" data-target="97" data-suffix="%">97%</div>
+            <div class="label">performance score after production rebuild</div>
+          </div>
+          <div class="impact-item">
+            <div class="number counter" data-target="2000" data-suffix="+">
+              2,000+
+            </div>
+            <div class="label">credential records served by verification system</div>
+          </div>
+        </div>
+      </div>
     </section>
-    <section class="section section-alt" id="about">
+
+    <!-- ================= ABOUT ================= -->
+    <section class="section" id="about">
       <div class="container">
         <div class="about-content reveal">
-          <div class="about-image">
-            <img src="assets/images/deen_image.jpg" alt="Nurudeen Daniju" />
-            <div class="about-stats">
-              <div class="stat-card">
-                <div class="number counter" data-target="5" data-suffix="+">
-                  0+
-                </div>
-                <div class="label">Years Experience</div>
-              </div>
-              <div class="stat-card">
-                <div class="number counter" data-target="50" data-suffix="+">
-                  0+
-                </div>
-                <div class="label">Projects Completed</div>
-              </div>
-              <div class="stat-card">
-                <div class="number counter" data-target="30" data-suffix="+">
-                  0+
-                </div>
-                <div class="label">Happy Clients</div>
-              </div>
-              <div class="stat-card">
-                <div class="number counter" data-target="10" data-suffix="+">
-                  0+
-                </div>
-                <div class="label">Tech Stack</div>
-              </div>
-            </div>
-          </div>
+          <figure class="about-photo">
+            <img
+              src="assets/images/Deen003.jpeg"
+              alt="Nurudeen Daniju"
+              loading="lazy"
+            />
+            <figcaption><span>●</span> Lagos, NG · remote-first</figcaption>
+          </figure>
           <div class="about-text">
-            <span class="section-label">About Me</span>
-            <h3>Crafting Robust Backend Solutions</h3>
-            <p>
-              With over five years of hands-on experience, I am a
-              <strong>Fullstack Developer</strong> who thrives in backend-heavy
-              environments. My core expertise lies in <strong>PHP</strong> and
-              the <strong>Laravel ecosystem</strong>, where I architect scalable
-              APIs, implement secure authentication systems, and optimize
-              database performance across MySQL, PostgreSQL, and MongoDB.
+            <span class="section-label"
+              ><span class="num">01</span> // about</span
+            >
+            <h2>Backend-heavy engineer who ships the whole system.</h2>
+            <p style="margin-top: 16px">
+              I'm a full-stack software engineer with 6+ years of experience,
+              most of it on the server side. I design the data model and the
+              API contract, build the queues, webhooks and real-time pieces,
+              then write the React/Next.js client that sits on top, and the
+              Dockerfiles, Kubernetes manifests and GitHub Actions pipelines
+              that put it in production.
             </p>
             <p>
-              Beyond backend development, I bridge the gap between server-side
-              logic and user-facing applications using
-              <strong>React</strong>, <strong>Next.js</strong>, and modern
-              JavaScript. From fintech solutions to e-commerce platforms, I've
-              delivered production-ready systems that handle real-world
-              complexity with reliability and efficiency.
+              Recent work includes a multi-tenant field-operations SaaS with
+              live GPS tracking, a group-savings fintech with escrow, ledger
+              and daily reconciliation, and an AI prospecting engine that
+              discovers, enriches, scores and contacts leads across email, SMS
+              and WhatsApp. I care about correctness around money, predictable
+              deploys, and code the next engineer can read.
             </p>
-            <p>
-              I believe great software is built through collaboration, combining
-              technical precision with clear communication to transform business
-              requirements into elegant, maintainable solutions.
-            </p>
-            <div class="about-highlights">
-              <div class="highlight-item">
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <polyline points="20 6 9 17 4 12"></polyline></svg
-                ><span>RESTful API Design</span>
-              </div>
-              <div class="highlight-item">
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <polyline points="20 6 9 17 4 12"></polyline></svg
-                ><span>Database Optimization</span>
-              </div>
-              <div class="highlight-item">
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <polyline points="20 6 9 17 4 12"></polyline></svg
-                ><span>Microservices Architecture</span>
-              </div>
-              <div class="highlight-item">
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <polyline points="20 6 9 17 4 12"></polyline></svg
-                ><span>Cloud Deployment</span>
-              </div>
-              <div class="highlight-item">
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <polyline points="20 6 9 17 4 12"></polyline></svg
-                ><span>CI/CD Pipelines</span>
-              </div>
-              <div class="highlight-item">
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <polyline points="20 6 9 17 4 12"></polyline></svg
-                ><span>Performance Tuning</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="section" id="skills">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-label">Skills and Expertise</span>
-          <h2>Technologies I Work With</h2>
-          <p>
-            A comprehensive toolkit for building modern, scalable web
-            applications from concept to deployment.
-          </p>
-        </div>
-        <div class="skills-grid">
-          <div class="skill-category reveal">
-            <div class="skill-category-header">
-              <div class="skill-category-icon">
-                <i class="fa-solid fa-server"></i>
-              </div>
-              <h4>Backend Development</h4>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag primary">PHP</span>
-              <span class="skill-tag primary">Laravel</span>
-              <span class="skill-tag">Python</span>
-              <span class="skill-tag">FastAPI</span>
-              <span class="skill-tag">Flask</span>
-              <span class="skill-tag">Node.js</span>
-              <span class="skill-tag">Express.js</span>
-              <span class="skill-tag">REST APIs</span>
-            </div>
-          </div>
-          <div class="skill-category reveal">
-            <div class="skill-category-header">
-              <div class="skill-category-icon">
-                <i class="fa-solid fa-database"></i>
-              </div>
-              <h4>Database Management</h4>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag primary">MySQL</span>
-              <span class="skill-tag">PostgreSQL</span>
-              <span class="skill-tag">MongoDB</span>
-              <span class="skill-tag">SQLite</span>
-              <span class="skill-tag">Redis</span>
-              <span class="skill-tag">Query Optimization</span>
-            </div>
-          </div>
-          <div class="skill-category reveal">
-            <div class="skill-category-header">
-              <div class="skill-category-icon">
-                <i class="fa-solid fa-cloud"></i>
-              </div>
-              <h4>DevOps and Cloud</h4>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag primary">Docker</span>
-              <span class="skill-tag">AWS</span>
-              <span class="skill-tag">DigitalOcean</span>
-              <span class="skill-tag">Google Cloud</span>
-              <span class="skill-tag">Laravel Forge</span>
-              <span class="skill-tag">Laravel Cloud</span>
-              <span class="skill-tag">Nginx</span>
-              <span class="skill-tag">Kubernetes</span>
-            </div>
-          </div>
-          <div class="skill-category reveal">
-            <div class="skill-category-header">
-              <div class="skill-category-icon">
+            <div class="capabilities">
+              <div class="capability">
                 <i class="fa-solid fa-sitemap"></i>
+                <div>
+                  <h5>API &amp; system design</h5>
+                  <p>REST contracts, service boundaries, RBAC, multi-tenancy.</p>
+                </div>
               </div>
-              <h4>Architecture and Patterns</h4>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag">Microservices</span>
-              <span class="skill-tag">Monolithic</span>
-              <span class="skill-tag">MVC</span>
-              <span class="skill-tag">RESTful Design</span>
-              <span class="skill-tag">SOLID Principles</span>
-              <span class="skill-tag">Design Patterns</span>
-            </div>
-          </div>
-          <div class="skill-category reveal">
-            <div class="skill-category-header">
-              <div class="skill-category-icon">
-                <i class="fa-solid fa-laptop-code"></i>
+              <div class="capability">
+                <i class="fa-solid fa-scale-balanced"></i>
+                <div>
+                  <h5>Payments &amp; ledgers</h5>
+                  <p>Paystack/Stripe, webhooks, escrow, payouts, reconciliation.</p>
+                </div>
               </div>
-              <h4>Frontend Development</h4>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag">HTML5</span>
-              <span class="skill-tag">CSS3</span>
-              <span class="skill-tag">JavaScript</span>
-              <span class="skill-tag">React.js</span>
-              <span class="skill-tag">Next.js</span>
-              <span class="skill-tag">Bootstrap</span>
-              <span class="skill-tag">jQuery</span>
-              <span class="skill-tag">Recharts</span>
-            </div>
-          </div>
-          <div class="skill-category reveal">
-            <div class="skill-category-header">
-              <div class="skill-category-icon">
-                <i class="fa-solid fa-tools"></i>
+              <div class="capability">
+                <i class="fa-solid fa-bolt"></i>
+                <div>
+                  <h5>Async &amp; real-time</h5>
+                  <p>Queues, schedulers, Redis pub/sub, WebSockets, Reverb.</p>
+                </div>
               </div>
-              <h4>Tools and Version Control</h4>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag primary">Git</span>
-              <span class="skill-tag primary">GitHub</span>
-              <span class="skill-tag">VS Code</span>
-              <span class="skill-tag">Postman</span>
-              <span class="skill-tag">PHPStorm</span>
-              <span class="skill-tag">Linux</span>
-              <span class="skill-tag">Composer</span>
-              <span class="skill-tag">NPM</span>
+              <div class="capability">
+                <i class="fa-solid fa-cubes"></i>
+                <div>
+                  <h5>Containers &amp; delivery</h5>
+                  <p>Docker, Kubernetes (DOKS), ingress, HPA, GitHub Actions.</p>
+                </div>
+              </div>
+              <div class="capability">
+                <i class="fa-solid fa-brain"></i>
+                <div>
+                  <h5>AI / LLM integration</h5>
+                  <p>Multi-provider routing, fallbacks, guarded outputs, metering.</p>
+                </div>
+              </div>
+              <div class="capability">
+                <i class="fa-solid fa-gauge-high"></i>
+                <div>
+                  <h5>Performance</h5>
+                  <p>Query tuning, caching, profiling, response-time budgets.</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
-    <section class="section section-alt" id="projects">
+
+    <!-- ================= EXPERIENCE ================= -->
+    <section class="section section-alt" id="experience">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-label">Portfolio</span>
-          <h2>Featured Projects</h2>
+          <span class="section-label"
+            ><span class="num">02</span> // experience</span
+          >
+          <h2>Where I've shipped</h2>
+        </div>
+        <ol class="timeline reveal">
+          <li class="timeline-item current">
+            <div class="timeline-head">
+              <h3>Full-Stack Developer <span class="at">@ P23 Africa (UK)</span></h3>
+              <span class="timeline-dates">2025 → present</span>
+            </div>
+            <ul>
+              <li>
+                Rebuilt the production website to a <strong>97%</strong>
+                performance and <strong>95%</strong> structural optimisation
+                score.
+              </li>
+              <li>
+                Cut server response times by <strong>40%</strong> by finding
+                and fixing critical production bottlenecks.
+              </li>
+              <li>
+                Designed backend APIs and architecture in Laravel and
+                Python/FastAPI for growth across multiple African markets;
+                built and operated Factory23, Sales Engine and BRN (see below).
+              </li>
+              <li>
+                Provisioned VPS and Kubernetes infrastructure with GitHub
+                Actions CI/CD, working async with a distributed remote team.
+              </li>
+            </ul>
+            <div class="chips">
+              <span class="chip">Laravel</span><span class="chip">Python</span
+              ><span class="chip">Go</span><span class="chip">MySQL</span
+              ><span class="chip">Redis</span><span class="chip">Docker</span
+              ><span class="chip">Kubernetes</span><span class="chip">AWS</span
+              ><span class="chip">GitHub Actions</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-head">
+              <h3>
+                Full-Stack Developer (Contract)
+                <span class="at">@ TechQuest STEM Academy</span>
+              </h3>
+              <span class="timeline-dates">Mar 2024 → Nov 2024</span>
+            </div>
+            <ul>
+              <li>
+                Built and maintained <strong>5+</strong> production web
+                applications serving thousands of users.
+              </li>
+              <li>
+                Delivered a certificate verification system backing
+                <strong>2,000+</strong> verified records.
+              </li>
+              <li>
+                Mentored junior developers on Laravel, SQL and backend
+                practices.
+              </li>
+            </ul>
+            <div class="chips">
+              <span class="chip">PHP</span><span class="chip">JavaScript</span
+              ><span class="chip">MySQL</span><span class="chip">Redis</span
+              ><span class="chip">Docker</span><span class="chip">AWS</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-head">
+              <h3>
+                Backend Developer
+                <span class="at">@ Vintech Electronic Systems Pvt. Ltd.</span>
+              </h3>
+              <span class="timeline-dates">2023 → 2024</span>
+            </div>
+            <ul>
+              <li>
+                Built APIs sustaining <strong>6,000+ req/s</strong> and reduced
+                latency by <strong>40%</strong> through caching and query
+                optimisation.
+              </li>
+              <li>
+                Built subscription and billing systems with automated
+                notifications in Laravel.
+              </li>
+              <li>
+                Refactored legacy Laravel codebases, cutting server response
+                time by <strong>25%</strong>.
+              </li>
+            </ul>
+            <div class="chips">
+              <span class="chip">Laravel</span><span class="chip">PHP</span
+              ><span class="chip">MySQL</span><span class="chip">Redis</span
+              ><span class="chip">REST</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-head">
+              <h3>
+                Full-Stack Developer
+                <span class="at">@ Goldtech ICT Hub Ltd</span>
+              </h3>
+              <span class="timeline-dates">2020 → 2023</span>
+            </div>
+            <ul>
+              <li>
+                Designed and built business applications in Laravel and React.
+              </li>
+              <li>
+                Lifted user engagement and conversion by
+                <strong>50%</strong> through better application architecture.
+              </li>
+              <li>
+                Tightened testing workflows and cut recurring production bugs.
+              </li>
+            </ul>
+            <div class="chips">
+              <span class="chip">Laravel</span><span class="chip">React</span
+              ><span class="chip">PHP</span><span class="chip">MySQL</span>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= SYSTEMS ================= -->
+    <section class="section" id="systems">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label"
+            ><span class="num">03</span> // systems</span
+          >
+          <h2>Systems I've built</h2>
           <p>
-            A showcase of my work ranging from static websites to complex web
-            applications and SaaS solutions.
+            Ordered by engineering complexity, from distributed, multi-tenant
+            platforms down to single-purpose tools and client websites.
           </p>
         </div>
-        <div class="projects-tabs reveal">
-          <button class="tab-btn active" data-tab="all">All Projects</button>
-          <button class="tab-btn" data-tab="dynamic">Dynamic Solutions</button>
-          <button class="tab-btn" data-tab="static">Static Websites</button>
+
+        <div class="filters reveal" role="tablist" aria-label="Filter systems">
+          <button class="filter-btn active" data-filter="all">all</button>
+          <button class="filter-btn" data-filter="platform">platform &amp; saas</button>
+          <button class="filter-btn" data-filter="fintech">fintech &amp; commerce</button>
+          <button class="filter-btn" data-filter="ai">ai &amp; automation</button>
+          <button class="filter-btn" data-filter="client">client sites</button>
         </div>
-        <div class="project-category-section reveal" data-category="dynamic">
-          <div class="category-header">
-            <h3>
-              <i class="fa-solid fa-code"></i> Dynamic Solutions and Web
-              Applications
-            </h3>
-            <p>
-              Complex web applications with backend logic, databases, and custom
-              business solutions.
-            </p>
-          </div>
-          <div class="projects-grid">
-            <div class="project-card">
-              <div class="project-image">
-                <img
-                  src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&h=400&fit=crop"
-                  alt="P23 Africa"
-                />
-                <div class="project-overlay">
-                  <div class="project-links">
-                    <a
-                      href="https://p23africa.com/"
-                      target="_blank"
-                      class="project-link"
-                      title="Visit Site"
-                      ><i class="fa-solid fa-external-link"></i
-                    ></a>
+
+        <!-- ---------- Flagship ---------- -->
+        <div class="sys-group">
+          <h3 class="group-title"><span class="hash">#</span> flagship</h3>
+
+          <!-- 01 Factory23 -->
+          <article class="case reveal" data-cat="platform">
+            <div class="case-body">
+              <div class="sys-head">
+                <span class="sys-rank">01</span>
+                <div class="sys-title">
+                  <span class="sys-type">Multi-tenant SaaS · Field operations</span>
+                  <h3>Factory23</h3>
+                </div>
+                <div class="sys-links">
+                  <a href="https://thefactory23.com" target="_blank" rel="noopener" title="Live site"
+                    ><i class="fa-solid fa-arrow-up-right-from-square"></i> live</a
+                  >
+                </div>
+              </div>
+              <p class="sys-summary">
+                Workforce and field-ops platform for companies with staff on
+                the ground: CRM, projects, attendance with geo clock-in, live
+                GPS tracking, territories, payroll, KPIs and an AI assistant.
+              </p>
+              <ul class="sys-points">
+                <li>
+                  Company-scoped multi-tenancy across the data model, with RBAC
+                  and billing enforcement (Stripe Cashier, grace periods).
+                </li>
+                <li>
+                  Live agent tracking: a dedicated Node.js WebSocket relay fed
+                  by Redis pub/sub, geofencing, and a Capacitor Android app
+                  with background geolocation and push.
+                </li>
+                <li>
+                  21 queued jobs plus scheduler; Stripe and Resend webhooks;
+                  offline-capable PWA; multi-LLM assistant with provider
+                  fallback and intent routing.
+                </li>
+                <li>
+                  Runs on DigitalOcean Kubernetes with HPA, PodDisruptionBudgets,
+                  NetworkPolicy, cert-manager and Prometheus rules, shipped by
+                  GitHub Actions.
+                </li>
+              </ul>
+              <div class="sys-metrics">
+                <span><b>76</b> models</span><span><b>~660</b> routes</span
+                ><span><b>201</b> backend tests</span
+                ><span><b>1.6k+</b> commits</span>
+              </div>
+              <dl class="sys-stack">
+                <div>
+                  <dt>backend</dt>
+                  <dd>
+                    <span class="chip hl">Laravel</span><span class="chip">Node.js (ws)</span
+                    ><span class="chip">Sanctum</span><span class="chip">Cashier</span>
+                  </dd>
+                </div>
+                <div>
+                  <dt>client</dt>
+                  <dd>
+                    <span class="chip">Next.js</span><span class="chip">Mapbox GL</span
+                    ><span class="chip">Capacitor</span><span class="chip">PWA</span>
+                  </dd>
+                </div>
+                <div>
+                  <dt>data</dt>
+                  <dd>
+                    <span class="chip">MySQL 8.4</span><span class="chip">Redis</span
+                    ><span class="chip">Spaces / S3</span>
+                  </dd>
+                </div>
+                <div>
+                  <dt>infra</dt>
+                  <dd>
+                    <span class="chip hl">Kubernetes</span><span class="chip">Docker</span
+                    ><span class="chip">GitHub Actions</span><span class="chip">Prometheus</span>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+            <div class="case-arch" aria-label="Factory23 architecture">
+              <div class="arch-label"><span>architecture</span><span>doks · prod</span></div>
+              <div class="arch">
+                <div class="arch-tier">
+                  <span class="tier-name">clients</span>
+                  <div class="arch-nodes">
+                    <div class="node">Next.js PWA</div>
+                    <div class="node">Agent app<small>Capacitor</small></div>
+                  </div>
+                </div>
+                <div class="arch-arrow"></div>
+                <div class="arch-tier">
+                  <span class="tier-name">edge</span>
+                  <div class="arch-nodes">
+                    <div class="node">Ingress<small>cert-manager · TLS</small></div>
+                  </div>
+                </div>
+                <div class="arch-arrow"></div>
+                <div class="arch-tier">
+                  <span class="tier-name">services</span>
+                  <div class="arch-nodes">
+                    <div class="node core">Laravel API<small>HPA</small></div>
+                    <div class="node core">WS relay<small>Node.js</small></div>
+                  </div>
+                </div>
+                <div class="arch-arrow"></div>
+                <div class="arch-tier">
+                  <span class="tier-name">async</span>
+                  <div class="arch-nodes">
+                    <div class="node">Queue workers<small>21 jobs</small></div>
+                    <div class="node">Scheduler</div>
+                  </div>
+                </div>
+                <div class="arch-arrow"></div>
+                <div class="arch-tier">
+                  <span class="tier-name">data</span>
+                  <div class="arch-nodes">
+                    <div class="node">MySQL</div>
+                    <div class="node">Redis<small>pub/sub</small></div>
+                    <div class="node">Spaces</div>
                   </div>
                 </div>
               </div>
-              <div class="project-content">
-                <span class="project-type">Business Consulting Platform</span>
-                <h4>P23 Africa</h4>
-                <p>
-                  A comprehensive business consulting platform helping companies
-                  navigate African markets with consultation booking and
-                  resource management.
-                </p>
-                <div class="project-tech">
-                  <span>Laravel</span><span>MySQL</span
-                  ><span>API Integration</span>
-                </div>
+              <div class="arch-ext">
+                <b>external:</b> Stripe · LLM providers · Mapbox / Google Maps ·
+                Resend · FCM / Web Push<br />
+                <b>ops:</b> HPA · PDB · NetworkPolicy · ServiceMonitor
               </div>
             </div>
-            <div class="project-card">
-              <div class="project-image">
-                <img
-                  src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&h=400&fit=crop"
-                  alt="REAL Lending"
-                />
-                <div class="project-overlay">
-                  <div class="project-links">
-                    <a
-                      href="https://reallending.ng/"
-                      target="_blank"
-                      class="project-link"
-                      title="Visit Site"
-                      ><i class="fa-solid fa-external-link"></i
-                    ></a>
+          </article>
+
+          <!-- 02 AjoFlow -->
+          <article class="case reveal" data-cat="fintech">
+            <div class="case-body">
+              <div class="sys-head">
+                <span class="sys-rank">02</span>
+                <div class="sys-title">
+                  <span class="sys-type">Fintech · Group savings</span>
+                  <h3>AjoFlow</h3>
+                </div>
+                <div class="sys-links">
+                  <span class="badge"><i class="fa-solid fa-lock"></i> private repo</span>
+                </div>
+              </div>
+              <p class="sys-summary">
+                Digital version of the Nigerian <em>ajo</em> rotating savings
+                club: members contribute on a schedule, funds sit in escrow,
+                and payouts rotate. Laravel API, Android app and an ops console.
+              </p>
+              <ul class="sys-points">
+                <li>
+                  Escrow accounting through a single ledger writer, wallets
+                  with holds, and Paystack virtual accounts for funding.
+                </li>
+                <li>
+                  Withdrawal safety: KYC tiers, transaction PIN, OTP over
+                  Termii SMS, and a fraud rule engine that records events for
+                  review.
+                </li>
+                <li>
+                  Daily automated reconciliation with emailed reports; 11
+                  queued jobs for payouts, withdrawals, reminders and late
+                  contributions.
+                </li>
+                <li>
+                  Multi-stage Docker build; Kubernetes manifests for API, queue
+                  worker, scheduler, Redis, migration job and NetworkPolicy;
+                  CI builds → DO registry → DOKS.
+                </li>
+              </ul>
+              <div class="sys-metrics">
+                <span><b>~254</b> tests</span><span><b>31</b> migrations</span
+                ><span><b>11</b> queued jobs</span><span><b>13</b> admin resources</span>
+              </div>
+              <dl class="sys-stack">
+                <div>
+                  <dt>backend</dt>
+                  <dd>
+                    <span class="chip hl">Laravel 12</span><span class="chip">Sanctum</span
+                    ><span class="chip">Filament</span><span class="chip">Pest</span>
+                  </dd>
+                </div>
+                <div>
+                  <dt>client</dt>
+                  <dd><span class="chip">NativePHP (Android)</span><span class="chip">Tailwind</span></dd>
+                </div>
+                <div>
+                  <dt>data</dt>
+                  <dd><span class="chip">MySQL 8</span><span class="chip">Redis</span><span class="chip">DO Spaces</span></dd>
+                </div>
+                <div>
+                  <dt>infra</dt>
+                  <dd>
+                    <span class="chip hl">Kubernetes</span><span class="chip">Docker</span
+                    ><span class="chip">GitHub Actions</span><span class="chip">nginx</span>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+            <div class="case-arch" aria-label="AjoFlow architecture">
+              <div class="arch-label"><span>architecture</span><span>doks · prod</span></div>
+              <div class="arch">
+                <div class="arch-tier">
+                  <span class="tier-name">clients</span>
+                  <div class="arch-nodes">
+                    <div class="node">Android app<small>NativePHP</small></div>
+                    <div class="node">Ops console<small>Filament</small></div>
+                  </div>
+                </div>
+                <div class="arch-arrow"></div>
+                <div class="arch-tier">
+                  <span class="tier-name">api</span>
+                  <div class="arch-nodes">
+                    <div class="node core">Laravel API<small>Sanctum · PIN · OTP</small></div>
+                  </div>
+                </div>
+                <div class="arch-arrow"></div>
+                <div class="arch-tier">
+                  <span class="tier-name">domain</span>
+                  <div class="arch-nodes">
+                    <div class="node core">Ledger / escrow</div>
+                    <div class="node">Fraud rules</div>
+                    <div class="node">Reconciliation</div>
+                  </div>
+                </div>
+                <div class="arch-arrow"></div>
+                <div class="arch-tier">
+                  <span class="tier-name">async</span>
+                  <div class="arch-nodes">
+                    <div class="node">Queue worker</div>
+                    <div class="node">Scheduler</div>
+                  </div>
+                </div>
+                <div class="arch-arrow"></div>
+                <div class="arch-tier">
+                  <span class="tier-name">data</span>
+                  <div class="arch-nodes">
+                    <div class="node">MySQL</div>
+                    <div class="node">Redis</div>
                   </div>
                 </div>
               </div>
-              <div class="project-content">
-                <span class="project-type">FinTech Platform</span>
-                <h4>REAL Recruitment and Lending</h4>
-                <p>
-                  Nigeria employment and financial services platform with loan
-                  calculators, job seeker registration, and MFB partner
-                  integration.
-                </p>
-                <div class="project-tech">
-                  <span>Laravel</span><span>Payment Gateway</span
-                  ><span>REST API</span>
-                </div>
+              <div class="arch-ext">
+                <b>external:</b> Paystack (virtual accounts, transfers) ·
+                Termii SMS · FCM<br />
+                <b>delivery:</b> Docker → DO Container Registry → DOKS
               </div>
             </div>
-            <div class="project-card">
-              <div class="project-image">
-                <img
-                  src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&h=400&fit=crop"
-                  alt="Emma Sweet Bite"
-                />
-                <div class="project-overlay">
-                  <div class="project-links">
-                    <a
-                      href="https://emmasweetbite.com.ng/"
-                      target="_blank"
-                      class="project-link"
-                      title="Visit Site"
-                      ><i class="fa-solid fa-external-link"></i
-                    ></a>
+          </article>
+
+          <!-- 03 Sales Engine -->
+          <article class="case reveal" data-cat="ai">
+            <div class="case-body">
+              <div class="sys-head">
+                <span class="sys-rank">03</span>
+                <div class="sys-title">
+                  <span class="sys-type">AI pipeline · B2B prospecting</span>
+                  <h3>Sales Engine</h3>
+                </div>
+                <div class="sys-links">
+                  <a href="https://salesengine.thefactory23.com" target="_blank" rel="noopener" title="Live site"
+                    ><i class="fa-solid fa-arrow-up-right-from-square"></i> live</a
+                  >
+                </div>
+              </div>
+              <p class="sys-summary">
+                Turns an ideal-customer profile into qualified, contacted
+                leads: discovers companies and people, enriches and scores
+                them, listens for buying signals, then runs multi-channel
+                outreach. Runs standalone and embedded inside Factory23.
+              </p>
+              <ul class="sys-points">
+                <li>
+                  Staged pipelines (discovery → enrichment → ICP filter →
+                  intent/signal → scoring → outreach) across ~145 service
+                  classes.
+                </li>
+                <li>
+                  Dedicated discovery queue workers separate from outreach
+                  workers, with per-organisation quotas and warm-up caps.
+                </li>
+                <li>
+                  Email, SMS, WhatsApp and voice outreach with inbound/event
+                  webhooks; JWT SSO and CRM sync with Factory23.
+                </li>
+                <li>
+                  Own Kubernetes namespace on DOKS; CI for code quality,
+                  deploy and cross-repo sync.
+                </li>
+              </ul>
+              <div class="sys-metrics">
+                <span><b>~145</b> services</span><span><b>123</b> tests</span
+                ><span><b>59</b> migrations</span><span><b>10+</b> data APIs</span>
+              </div>
+              <dl class="sys-stack">
+                <div>
+                  <dt>backend</dt>
+                  <dd>
+                    <span class="chip hl">Laravel 13</span><span class="chip">JWT SSO</span
+                    ><span class="chip">LLM (GLM)</span>
+                  </dd>
+                </div>
+                <div>
+                  <dt>client</dt>
+                  <dd><span class="chip">Next.js</span></dd>
+                </div>
+                <div>
+                  <dt>data</dt>
+                  <dd><span class="chip">MySQL</span><span class="chip">Redis</span></dd>
+                </div>
+                <div>
+                  <dt>infra</dt>
+                  <dd>
+                    <span class="chip hl">Kubernetes</span><span class="chip">Docker</span
+                    ><span class="chip">GitHub Actions</span>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+            <div class="case-arch" aria-label="Sales Engine architecture">
+              <div class="arch-label"><span>architecture</span><span>doks · ns/sales-engine</span></div>
+              <div class="arch">
+                <div class="arch-tier">
+                  <span class="tier-name">clients</span>
+                  <div class="arch-nodes">
+                    <div class="node">Console<small>Next.js</small></div>
+                    <div class="node">Factory23<small>JWT SSO</small></div>
+                  </div>
+                </div>
+                <div class="arch-arrow"></div>
+                <div class="arch-tier">
+                  <span class="tier-name">api</span>
+                  <div class="arch-nodes">
+                    <div class="node core">Laravel API</div>
+                  </div>
+                </div>
+                <div class="arch-arrow"></div>
+                <div class="arch-tier">
+                  <span class="tier-name">pipeline</span>
+                  <div class="pipeline">
+                    <div class="node core">discover</div><span class="arrow">→</span>
+                    <div class="node">enrich</div><span class="arrow">→</span>
+                    <div class="node">score</div><span class="arrow">→</span>
+                    <div class="node core">outreach</div>
+                  </div>
+                </div>
+                <div class="arch-arrow"></div>
+                <div class="arch-tier">
+                  <span class="tier-name">async</span>
+                  <div class="arch-nodes">
+                    <div class="node">Discovery workers</div>
+                    <div class="node">Queue workers</div>
+                    <div class="node">Scheduler</div>
+                  </div>
+                </div>
+                <div class="arch-arrow"></div>
+                <div class="arch-tier">
+                  <span class="tier-name">data</span>
+                  <div class="arch-nodes">
+                    <div class="node">MySQL</div>
+                    <div class="node">Redis</div>
                   </div>
                 </div>
               </div>
-              <div class="project-content">
-                <span class="project-type">E-Commerce</span>
-                <h4>EmmaSweetBite</h4>
-                <p>
-                  Food e-commerce platform with online ordering, cart
-                  management, and integrated payment processing for a catering
-                  business.
-                </p>
-                <div class="project-tech">
-                  <span>WordPress</span><span>WooCommerce</span
-                  ><span>Payment API</span>
-                </div>
+              <div class="arch-ext">
+                <b>external:</b> Serper · Apollo · Hunter · SendGrid · Infobip
+                (SMS / WhatsApp / voice) · social APIs · LLM
               </div>
             </div>
-            <div class="project-card">
-              <div class="project-image">
-                <img
-                  src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600&h=400&fit=crop"
-                  alt="Braph JD Global"
-                />
-                <div class="project-overlay">
-                  <div class="project-links">
-                    <a
-                      href="https://braphjdglobal.com/"
-                      target="_blank"
-                      class="project-link"
-                      title="Visit Site"
-                      ><i class="fa-solid fa-external-link"></i
-                    ></a>
-                  </div>
+          </article>
+        </div>
+
+        <!-- ---------- Production systems ---------- -->
+        <div class="sys-group">
+          <h3 class="group-title"><span class="hash">#</span> production systems</h3>
+          <div class="sys-grid">
+            <!-- 04 SchoolNova -->
+            <article class="sys-card reveal" data-cat="platform">
+              <div class="sys-head">
+                <span class="sys-rank">04</span>
+                <div class="sys-title">
+                  <span class="sys-type">Multi-tenant SaaS · EdTech</span>
+                  <h4>SchoolNova</h4>
+                </div>
+                <div class="sys-links">
+                  <a href="https://school-nova.vercel.app" target="_blank" rel="noopener" title="Live site"
+                    ><i class="fa-solid fa-arrow-up-right-from-square"></i></a
+                  >
                 </div>
               </div>
-              <div class="project-content">
-                <span class="project-type">Service Management</span>
-                <h4>Braph J.D Global</h4>
-                <p>
-                  Facility management platform featuring service booking,
-                  project showcase, and comprehensive maintenance service
-                  coordination.
-                </p>
-                <div class="project-tech">
-                  <span>Laravel</span><span>MySQL</span><span>Admin Panel</span>
+              <p class="sys-summary">
+                School-management SaaS where schools self-onboard onto a shared
+                deployment, trial for 14 days, then subscribe.
+              </p>
+              <ul class="sys-points">
+                <li>Per-request tenant resolution middleware and tenant-scoped models; role/permission RBAC plus platform-level roles.</li>
+                <li>Paystack and Flutterwave subscriptions with webhooks; daily scheduled subscription checks.</li>
+                <li>AI features metered through per-school credit pools and usage logs (NVIDIA NIM).</li>
+                <li>CBT exams, report sheets, admissions, finance &amp; invoicing, attendance, timetables, messaging.</li>
+              </ul>
+              <div class="sys-metrics">
+                <span><b>58</b> models</span><span><b>~220</b> endpoints</span><span><b>26</b> migrations</span>
+              </div>
+              <dl class="sys-stack">
+                <div><dt>backend</dt><dd><span class="chip hl">Laravel 13</span><span class="chip">Sanctum</span><span class="chip">Spatie RBAC</span></dd></div>
+                <div><dt>client</dt><dd><span class="chip">Next.js 16</span><span class="chip">TypeScript</span></dd></div>
+                <div><dt>data</dt><dd><span class="chip">MySQL</span></dd></div>
+                <div><dt>infra</dt><dd><span class="chip">Vercel</span><span class="chip">PHP host</span></dd></div>
+              </dl>
+            </article>
+
+            <!-- 05 Atelier -->
+            <article class="sys-card reveal" data-cat="fintech">
+              <div class="sys-head">
+                <span class="sys-rank">05</span>
+                <div class="sys-title">
+                  <span class="sys-type">Marketplace · Multi-vendor</span>
+                  <h4>Atelier Nigeria</h4>
+                </div>
+                <div class="sys-links">
+                  <a href="https://www.atelierstore.studio" target="_blank" rel="noopener" title="Live site"
+                    ><i class="fa-solid fa-arrow-up-right-from-square"></i></a
+                  ><a href="https://github.com/Dnurudeen/atelier-store" target="_blank" rel="noopener" title="Source"
+                    ><i class="fa-brands fa-github"></i
+                  ></a>
                 </div>
               </div>
-            </div>
-            <div class="project-card">
-              <div class="project-image">
-                <img
-                  src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600&h=400&fit=crop"
-                  alt="Inventory Management System"
-                />
-                <div class="project-overlay">
-                  <div class="project-links">
-                    <a
-                      href="http://164.92.117.157/"
-                      target="_blank"
-                      class="project-link"
-                      title="Visit Site"
-                      ><i class="fa-solid fa-external-link"></i
-                    ></a>
-                  </div>
+              <p class="sys-summary">
+                Marketplace for Nigerian makers with a storefront, a Seller
+                Center and an admin console, all on one versioned REST API.
+              </p>
+              <ul class="sys-points">
+                <li>Paystack split payments to seller sub-accounts; webhooks verify owner, amount and currency.</li>
+                <li>Orders split into per-seller packages with forward-only state transitions.</li>
+                <li>Stock reserved at checkout and released by the scheduler after 30 min if unpaid.</li>
+                <li>Weekly payouts and statements net of commission, ad fees and returns; moderation queue and audit log.</li>
+              </ul>
+              <div class="sys-metrics">
+                <span><b>27</b> models</span><span><b>~125</b> routes</span><span><b>146</b> PHPUnit + <b>53</b> Vitest</span>
+              </div>
+              <dl class="sys-stack">
+                <div><dt>backend</dt><dd><span class="chip hl">Laravel 13</span><span class="chip">PHP 8.3</span><span class="chip">Paystack</span></dd></div>
+                <div><dt>client</dt><dd><span class="chip">Next.js 16</span><span class="chip">TanStack Query</span><span class="chip">Zustand</span></dd></div>
+                <div><dt>data</dt><dd><span class="chip">SQL</span><span class="chip">Redis</span><span class="chip">S3</span></dd></div>
+              </dl>
+            </article>
+
+            <!-- 06 AI Trading Analyst -->
+            <article class="sys-card reveal" data-cat="ai">
+              <div class="sys-head">
+                <span class="sys-rank">06</span>
+                <div class="sys-title">
+                  <span class="sys-type">Microservices · Multi-agent AI</span>
+                  <h4>AI Trading Analyst</h4>
+                </div>
+                <div class="sys-links">
+                  <span class="badge">private repo</span>
                 </div>
               </div>
-              <div class="project-content">
-                <span class="project-type">Business Solution</span>
-                <h4>Inventory Management System</h4>
-                <p>
-                  Custom inventory management solution with stock tracking,
-                  reporting, and multi-user access control for business
-                  operations.
-                </p>
-                <div class="project-tech">
-                  <span>Laravel</span><span>MySQL</span><span>Charts</span>
+              <p class="sys-summary">
+                Crypto decision-support and paper-trading platform where
+                specialised AI agents (market, news, sentiment, on-chain,
+                quant, risk) produce BUY / SELL / HOLD signals.
+              </p>
+              <ul class="sys-points">
+                <li>v1: 16 FastAPI services behind an nginx gateway, sharing a common package; Redis pub/sub between services.</li>
+                <li>Deterministic risk engine (Kelly fraction, ATR stops, drawdown limits). The LLM never places orders.</li>
+                <li>v2: leaner modular monolith with a WebSocket price hub, background worker, encrypted exchange keys and human accept/decline before any trade.</li>
+              </ul>
+              <div class="sys-metrics">
+                <span><b>16</b> services</span><span><b>8</b> agents</span><span><b>~88</b> endpoints</span>
+              </div>
+              <dl class="sys-stack">
+                <div><dt>backend</dt><dd><span class="chip hl">FastAPI</span><span class="chip">SQLAlchemy</span><span class="chip">ccxt</span></dd></div>
+                <div><dt>data</dt><dd><span class="chip">PostgreSQL</span><span class="chip">TimescaleDB</span><span class="chip">Redis</span></dd></div>
+                <div><dt>infra</dt><dd><span class="chip">Docker Compose</span><span class="chip">nginx gateway</span></dd></div>
+              </dl>
+            </article>
+
+            <!-- 07 BRN -->
+            <article class="sys-card reveal" data-cat="platform">
+              <div class="sys-head">
+                <span class="sys-rank">07</span>
+                <div class="sys-title">
+                  <span class="sys-type">Membership network · Polyglot</span>
+                  <h4>BRN: Business Referral Network</h4>
+                </div>
+                <div class="sys-links">
+                  <a href="https://noel54.com" target="_blank" rel="noopener" title="Live site"
+                    ><i class="fa-solid fa-arrow-up-right-from-square"></i
+                  ></a>
                 </div>
               </div>
-            </div>
-            <div class="project-card">
-              <div class="project-image">
-                <img
-                  src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop"
-                  alt="Bulk Fax Sending Machine"
-                />
-                <div class="project-overlay">
-                  <div class="project-links">
-                    <a
-                      href="https://github.com/Dnurudeen/telnyx-fax-sending-machine"
-                      target="_blank"
-                      class="project-link"
-                      title="View Code"
-                      ><i class="fa-brands fa-github"></i
-                    ></a>
-                  </div>
+              <p class="sys-summary">
+                Members-only business network with onboarding and approval, a
+                directory, referrals, deal cards, real-time chat and AI
+                matching.
+              </p>
+              <ul class="sys-points">
+                <li>Laravel core plus three Python FastAPI services for smart matching, search and ranking (scikit-learn).</li>
+                <li>Real-time messaging (sent / edited / read events) over Laravel Reverb.</li>
+                <li>Stripe subscriptions; Dockerised stack with staging and production pipelines; Next.js client deployed on Kubernetes.</li>
+              </ul>
+              <div class="sys-metrics">
+                <span><b>~170</b> routes</span><span><b>48</b> migrations</span><span><b>3</b> ML services</span>
+              </div>
+              <dl class="sys-stack">
+                <div><dt>backend</dt><dd><span class="chip hl">Laravel 12</span><span class="chip">FastAPI</span><span class="chip">Reverb</span></dd></div>
+                <div><dt>client</dt><dd><span class="chip">Inertia + React</span><span class="chip">Next.js</span></dd></div>
+                <div><dt>data</dt><dd><span class="chip">MySQL</span><span class="chip">Redis</span></dd></div>
+                <div><dt>infra</dt><dd><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">GitHub Actions</span></dd></div>
+              </dl>
+            </article>
+
+            <!-- 08 FastLink Marketplace -->
+            <article class="sys-card reveal" data-cat="fintech">
+              <div class="sys-head">
+                <span class="sys-rank">08</span>
+                <div class="sys-title">
+                  <span class="sys-type">Marketplace · Ledger</span>
+                  <h4>FastLink Marketplace</h4>
+                </div>
+                <div class="sys-links">
+                  <a href="https://fastlinkmarketplace.com" target="_blank" rel="noopener" title="Live site"
+                    ><i class="fa-solid fa-arrow-up-right-from-square"></i
+                  ></a>
                 </div>
               </div>
-              <div class="project-content">
-                <span class="project-type">Communication Tool</span>
-                <h4>Bulk Fax Sending Machine</h4>
-                <p>
-                  Automated bulk fax sending system using Telnyx API with queue
-                  management and delivery tracking capabilities.
-                </p>
-                <div class="project-tech">
-                  <span>Laravel</span><span>Telnyx API</span
-                  ><span>Queue Jobs</span>
+              <p class="sys-summary">
+                Multi-vendor commerce for Nigerian shoppers, stores, malls and
+                riders.
+              </p>
+              <ul class="sys-points">
+                <li>Double-entry ledger with payouts, chargebacks and disputes; Paystack webhook event log for idempotency and audit.</li>
+                <li>Inventory movements, promos, loyalty, referrals, returns, cart recovery and delivery zones.</li>
+                <li>VPS deployment with nginx and Supervisor-managed queue workers; frontend on Vercel.</li>
+              </ul>
+              <div class="sys-metrics">
+                <span><b>43</b> models</span><span><b>~195</b> routes</span><span><b>18</b> services</span>
+              </div>
+              <dl class="sys-stack">
+                <div><dt>backend</dt><dd><span class="chip hl">Laravel</span><span class="chip">Sanctum</span><span class="chip">Paystack</span></dd></div>
+                <div><dt>client</dt><dd><span class="chip">Next.js</span><span class="chip">TypeScript</span></dd></div>
+                <div><dt>data</dt><dd><span class="chip">PostgreSQL</span></dd></div>
+                <div><dt>infra</dt><dd><span class="chip">nginx</span><span class="chip">Supervisor</span><span class="chip">Vercel</span></dd></div>
+              </dl>
+            </article>
+
+            <!-- 09 P23 Africa -->
+            <article class="sys-card reveal" data-cat="platform">
+              <div class="sys-head">
+                <span class="sys-rank">09</span>
+                <div class="sys-title">
+                  <span class="sys-type">Company platform · CRM</span>
+                  <h4>P23 Africa Platform</h4>
+                </div>
+                <div class="sys-links">
+                  <a href="https://p23africa.com" target="_blank" rel="noopener" title="Live site"
+                    ><i class="fa-solid fa-arrow-up-right-from-square"></i
+                  ></a>
                 </div>
               </div>
-            </div>
-            <div class="project-card">
-              <div class="project-image">
-                <img
-                  src="https://images.unsplash.com/photo-1569012871812-f38ee64cd54c?w=600&h=400&fit=crop"
-                  alt="Certificate Verification System"
-                />
-                <div class="project-overlay">
-                  <div class="project-links">
-                    <a
-                      href="https://github.com/Dnurudeen/Certificate-Verification-System"
-                      target="_blank"
-                      class="project-link"
-                      title="View Code"
-                      ><i class="fa-brands fa-github"></i
-                    ></a>
-                  </div>
+              <p class="sys-summary">
+                Public site plus internal platform: events, consultations,
+                content hub, lead CRM, a WhatsApp Business inbox and link
+                analytics.
+              </p>
+              <ul class="sys-points">
+                <li>WhatsApp Cloud API inbox: webhook ingestion, queued sends, template sync, live updates via Reverb broadcasts.</li>
+                <li>Tracked links with daily stats rollups; scheduled event reminders with .ics invites.</li>
+                <li>Serverless PHP on Vercel; graceful error pages with errors captured to an admin dashboard.</li>
+              </ul>
+              <div class="sys-metrics">
+                <span><b>~550</b> routes</span><span><b>128</b> migrations</span><span><b>41</b> services</span>
+              </div>
+              <dl class="sys-stack">
+                <div><dt>backend</dt><dd><span class="chip hl">Laravel</span><span class="chip">Reverb</span><span class="chip">Stripe</span></dd></div>
+                <div><dt>client</dt><dd><span class="chip">Blade</span><span class="chip">Alpine.js</span><span class="chip">Tailwind</span></dd></div>
+                <div><dt>infra</dt><dd><span class="chip">Vercel (serverless PHP)</span></dd></div>
+              </dl>
+            </article>
+
+            <!-- 10 AI CV Tailor -->
+            <article class="sys-card reveal" data-cat="ai">
+              <div class="sys-head">
+                <span class="sys-rank">10</span>
+                <div class="sys-title">
+                  <span class="sys-type">Data pipeline · LLM</span>
+                  <h4>AI CV Tailor</h4>
+                </div>
+                <div class="sys-links"><span class="badge">private</span></div>
+              </div>
+              <p class="sys-summary">
+                Pulls remote job listings from many boards, scores fit, then
+                generates a tailored CV, cover letter and application packet.
+              </p>
+              <ul class="sys-points">
+                <li>Pluggable source adapters → normaliser → aggregator, then fit, hireability and eligibility scorers.</li>
+                <li>Scheduled fetch, liveness checks, auto-prep of top matches and a daily digest.</li>
+                <li>LLM calls with automatic model fallback and a guard that blocks invented credentials.</li>
+              </ul>
+              <div class="sys-metrics">
+                <span><b>8+</b> job sources</span><span><b>7</b> commands</span><span><b>PDF</b> export</span>
+              </div>
+              <dl class="sys-stack">
+                <div><dt>backend</dt><dd><span class="chip hl">Laravel 13</span><span class="chip">Scheduler</span><span class="chip">Queues</span></dd></div>
+                <div><dt>client</dt><dd><span class="chip">Inertia + React</span></dd></div>
+                <div><dt>ai</dt><dd><span class="chip">NVIDIA NIM</span></dd></div>
+              </dl>
+            </article>
+
+            <!-- 11 FastLink Ops -->
+            <article class="sys-card reveal" data-cat="platform">
+              <div class="sys-head">
+                <span class="sys-rank">11</span>
+                <div class="sys-title">
+                  <span class="sys-type">Internal SaaS · CRM &amp; projects</span>
+                  <h4>FastLink Ops</h4>
+                </div>
+                <div class="sys-links"><span class="badge">internal</span></div>
+              </div>
+              <p class="sys-summary">
+                Operations suite for a sales team: lead pipeline, projects with
+                kanban and Gantt, tasks, attendance and leave, meetings.
+              </p>
+              <ul class="sys-points">
+                <li>Organisation-scoped multi-tenancy via a global query scope; admin / supervisor / staff RBAC.</li>
+                <li>Google Calendar OAuth sync with meeting reminders; CSV/XLSX import.</li>
+                <li>Docker Compose for local and production (app, nginx, Postgres, queue).</li>
+              </ul>
+              <div class="sys-metrics">
+                <span><b>34</b> models</span><span><b>~140</b> routes</span><span><b>42</b> migrations</span>
+              </div>
+              <dl class="sys-stack">
+                <div><dt>backend</dt><dd><span class="chip hl">Laravel 13</span><span class="chip">Pest</span></dd></div>
+                <div><dt>client</dt><dd><span class="chip">Next.js</span><span class="chip">dnd-kit</span></dd></div>
+                <div><dt>data</dt><dd><span class="chip">PostgreSQL 16</span></dd></div>
+                <div><dt>infra</dt><dd><span class="chip">Docker Compose</span><span class="chip">Render</span></dd></div>
+              </dl>
+            </article>
+
+            <!-- 12 Spider Mail -->
+            <article class="sys-card reveal" data-cat="ai">
+              <div class="sys-head">
+                <span class="sys-rank">12</span>
+                <div class="sys-title">
+                  <span class="sys-type">CLI · Email infrastructure</span>
+                  <h4>Spider Mail</h4>
+                </div>
+                <div class="sys-links">
+                  <a href="https://github.com/Dnurudeen/spider-mail" target="_blank" rel="noopener" title="Source"
+                    ><i class="fa-brands fa-github"></i
+                  ></a>
                 </div>
               </div>
-              <div class="project-content">
-                <span class="project-type">Verification System</span>
-                <h4>Credential Verification System</h4>
-                <p>
-                  Secure certificate and credential verification platform with
-                  admin management and public verification portal.
-                </p>
-                <div class="project-tech">
-                  <span>Laravel</span><span>MySQL</span><span>QR Codes</span>
-                </div>
+              <p class="sys-summary">
+                Outreach mailer built to land in the inbox, not the spam
+                folder.
+              </p>
+              <ul class="sys-points">
+                <li>Async SMTP with inbox rotation, daily warm-up ramp, randomised send spacing and business-hours windows.</li>
+                <li>Bounce-rate circuit breaker; SPF / DKIM / DMARC / MX checks per domain; pre-send spam scoring.</li>
+                <li>Separate worker process from the FastAPI UI; LLM copy rewrite with model fallback.</li>
+              </ul>
+              <div class="sys-metrics">
+                <span><b>11</b> modules</span><span><b>~3.4k</b> LOC</span><span><b>SQLite</b></span>
               </div>
-            </div>
-            <div class="project-card">
-              <div class="project-image">
-                <img
-                  src="https://images.unsplash.com/photo-1596526131083-e8c633c948d2?w=600&h=400&fit=crop"
-                  alt="Bulk Mailer"
-                />
-                <div class="project-overlay">
-                  <div class="project-links">
-                    <a
-                      href="https://github.com/Dnurudeen/bulk-mailer-laravel"
-                      target="_blank"
-                      class="project-link"
-                      title="View Code"
-                      ><i class="fa-brands fa-github"></i
-                    ></a>
-                  </div>
-                </div>
-              </div>
-              <div class="project-content">
-                <span class="project-type">Email Marketing</span>
-                <h4>Bulk Email Mailer</h4>
-                <p>
-                  Email marketing solution with template management, subscriber
-                  lists, and campaign analytics for bulk email sending.
-                </p>
-                <div class="project-tech">
-                  <span>Laravel</span><span>Queue</span><span>SMTP</span>
-                </div>
-              </div>
-            </div>
+              <dl class="sys-stack">
+                <div><dt>backend</dt><dd><span class="chip hl">Python</span><span class="chip">Typer</span><span class="chip">FastAPI</span><span class="chip">aiosmtplib</span></dd></div>
+              </dl>
+            </article>
           </div>
         </div>
-        <div class="project-category-section reveal" data-category="static">
-          <div class="category-header">
-            <h3>
-              <i class="fa-solid fa-globe"></i> Static Websites and Landing
-              Pages
-            </h3>
-            <p>
-              Beautiful, responsive websites for businesses, portfolios, and
-              promotional pages.
-            </p>
+
+        <!-- ---------- Earlier work ---------- -->
+        <div class="sys-group">
+          <h3 class="group-title"><span class="hash">#</span> earlier work</h3>
+          <div class="sys-grid compact">
+            <article class="sys-card reveal" data-cat="fintech">
+              <div class="sys-head">
+                <span class="sys-rank">13</span>
+                <div class="sys-title"><span class="sys-type">Fintech</span><h4>REAL Recruitment &amp; Lending</h4></div>
+                <div class="sys-links"><a href="https://reallending.ng/" target="_blank" rel="noopener" title="Live site"><i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+              </div>
+              <p class="sys-summary">Employment and lending platform with loan calculators, job-seeker onboarding and MFB partner integration.</p>
+              <div class="chips"><span class="chip">Laravel</span><span class="chip">Payments</span><span class="chip">REST</span></div>
+            </article>
+            <article class="sys-card reveal" data-cat="platform">
+              <div class="sys-head">
+                <span class="sys-rank">14</span>
+                <div class="sys-title"><span class="sys-type">Verification</span><h4>Credential Verification System</h4></div>
+                <div class="sys-links"><a href="https://github.com/Dnurudeen/Certificate-Verification-System" target="_blank" rel="noopener" title="Source"><i class="fa-brands fa-github"></i></a></div>
+              </div>
+              <p class="sys-summary">Certificate issuance and public QR verification portal backing 2,000+ verified records.</p>
+              <div class="chips"><span class="chip">Laravel</span><span class="chip">MySQL</span><span class="chip">QR</span></div>
+            </article>
+            <article class="sys-card reveal" data-cat="platform">
+              <div class="sys-head">
+                <span class="sys-rank">15</span>
+                <div class="sys-title"><span class="sys-type">Operations</span><h4>Inventory Management System</h4></div>
+              </div>
+              <p class="sys-summary">Stock tracking, reporting and multi-user access control for day-to-day business operations.</p>
+              <div class="chips"><span class="chip">Laravel</span><span class="chip">MySQL</span><span class="chip">Charts</span></div>
+            </article>
+            <article class="sys-card reveal" data-cat="ai">
+              <div class="sys-head">
+                <span class="sys-rank">16</span>
+                <div class="sys-title"><span class="sys-type">Messaging</span><h4>Bulk Fax Sender</h4></div>
+                <div class="sys-links"><a href="https://github.com/Dnurudeen/telnyx-fax-sending-machine" target="_blank" rel="noopener" title="Source"><i class="fa-brands fa-github"></i></a></div>
+              </div>
+              <p class="sys-summary">Queued bulk fax delivery over the Telnyx API with per-message delivery tracking.</p>
+              <div class="chips"><span class="chip">Laravel</span><span class="chip">Queues</span><span class="chip">Telnyx</span></div>
+            </article>
+            <article class="sys-card reveal" data-cat="platform">
+              <div class="sys-head">
+                <span class="sys-rank">17</span>
+                <div class="sys-title"><span class="sys-type">Service booking</span><h4>Braph J.D Global</h4></div>
+                
+              </div>
+              <p class="sys-summary">Facility-management platform with service booking, project showcase and admin panel.</p>
+              <div class="chips"><span class="chip">Laravel</span><span class="chip">MySQL</span></div>
+            </article>
+            <article class="sys-card reveal" data-cat="ai">
+              <div class="sys-head">
+                <span class="sys-rank">18</span>
+                <div class="sys-title"><span class="sys-type">Email</span><h4>Bulk Mailer (Laravel)</h4></div>
+                <div class="sys-links"><a href="https://github.com/Dnurudeen/bulk-mailer-laravel" target="_blank" rel="noopener" title="Source"><i class="fa-brands fa-github"></i></a></div>
+              </div>
+              <p class="sys-summary">Campaign mailer with templates, subscriber lists and queued SMTP sending.</p>
+              <div class="chips"><span class="chip">Laravel</span><span class="chip">Queues</span><span class="chip">SMTP</span></div>
+            </article>
+            <article class="sys-card reveal" data-cat="fintech">
+              <div class="sys-head">
+                <span class="sys-rank">19</span>
+                <div class="sys-title"><span class="sys-type">E-commerce</span><h4>EmmaSweetBite</h4></div>
+                <div class="sys-links"><a href="https://emmasweetbite.com.ng/" target="_blank" rel="noopener" title="Live site"><i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+              </div>
+              <p class="sys-summary">Online food ordering with cart and integrated payments for a catering business.</p>
+              <div class="chips"><span class="chip">WordPress</span><span class="chip">WooCommerce</span></div>
+            </article>
           </div>
-          <div class="projects-grid">
-            <div class="project-card">
-              <div class="project-image">
-                <img
-                  src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=600&h=400&fit=crop"
-                  alt="Miraculous Skincare"
-                />
-                <div class="project-overlay">
-                  <div class="project-links">
-                    <a
-                      href="https://miraculousskincare.com/"
-                      target="_blank"
-                      class="project-link"
-                      title="Visit Site"
-                      ><i class="fa-solid fa-external-link"></i
-                    ></a>
-                  </div>
-                </div>
-              </div>
-              <div class="project-content">
-                <span class="project-type">Beauty and Skincare</span>
-                <h4>Miraculous Skincare</h4>
-                <p>
-                  Elegant skincare brand website showcasing products with modern
-                  design and seamless user experience.
-                </p>
-                <div class="project-tech">
-                  <span>HTML/CSS</span><span>JavaScript</span
-                  ><span>Responsive</span>
-                </div>
-              </div>
+        </div>
+
+        <!-- ---------- Client sites ---------- -->
+        <div class="sys-group reveal" data-cat="client">
+          <h3 class="group-title"><span class="hash">#</span> client websites</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Client</th><th>Sector</th><th>Domain</th><th>Stack</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Ayoola Suite &amp; Apartments</td><td>Short-let rentals</td><td><a href="https://ayoolasuite.com/" target="_blank" rel="noopener">ayoolasuite.com</a></td><td class="mono">HTML · Bootstrap · PHPMailer</td></tr>
+                <tr><td>Miraculous Skincare</td><td>Beauty</td><td><a href="https://miraculousskincare.com/" target="_blank" rel="noopener">miraculousskincare.com</a></td><td class="mono">HTML · CSS · JS</td></tr>
+                <tr><td>Explore With Sultan</td><td>Travel</td><td>explorewithsultan.com</td><td class="mono">HTML · Bootstrap</td></tr>
+                <tr><td>Johnson Luxury Stay</td><td>Hospitality</td><td><a href="https://johnsonluxurystay.com/" target="_blank" rel="noopener">johnsonluxurystay.com</a></td><td class="mono">HTML · CSS · JS</td></tr>
+                <tr><td>Primelines Shipping</td><td>Logistics</td><td><a href="https://primelinesl.com/" target="_blank" rel="noopener">primelinesl.com</a></td><td class="mono">HTML · Bootstrap</td></tr>
+                <tr><td>Corporate Jollof N More</td><td>Catering</td><td><a href="https://corporatejollof.com/" target="_blank" rel="noopener">corporatejollof.com</a></td><td class="mono">HTML · CSS · JS</td></tr>
+                <tr><td>Goldtech: CEH course</td><td>Training</td><td><a href="https://goldtech.com.ng/Certified-Ethical-Hacking%20(CEH)/" target="_blank" rel="noopener">goldtech.com.ng/ceh</a></td><td class="mono">HTML · CSS · JS</td></tr>
+                <tr><td>Goldtech Solutions NG</td><td>IT services</td><td><a href="https://goldtech.com.ng/solutions/ng/" target="_blank" rel="noopener">goldtech.com.ng/solutions</a></td><td class="mono">HTML · Bootstrap</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STACK ================= -->
+    <section class="section section-alt" id="stack">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label"><span class="num">04</span> // stack</span>
+          <h2>Tools I use in production</h2>
+          <p>Highlighted entries are the ones I reach for first.</p>
+        </div>
+        <div class="stack-matrix reveal">
+          <div class="stack-row">
+            <span class="stack-key"><i class="fa-solid fa-code"></i>languages</span>
+            <div class="chips">
+              <span class="chip hl">PHP</span><span class="chip hl">Python</span><span class="chip hl">TypeScript</span><span class="chip">JavaScript</span><span class="chip">SQL</span><span class="chip">Go (basic)</span>
             </div>
-            <div class="project-card">
-              <div class="project-image">
-                <img
-                  src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=600&h=400&fit=crop"
-                  alt="Explore With Sultan"
-                />
-                <div class="project-overlay">
-                  <div class="project-links">
-                    <a
-                      href="https://explorewithsultan.com/"
-                      target="_blank"
-                      class="project-link"
-                      title="Visit Site"
-                      ><i class="fa-solid fa-external-link"></i
-                    ></a>
-                  </div>
-                </div>
-              </div>
-              <div class="project-content">
-                <span class="project-type">Travel Agency</span>
-                <h4>Explore With Sultan</h4>
-                <p>
-                  Travel and tour agency website featuring destinations,
-                  packages, and booking information.
-                </p>
-                <div class="project-tech">
-                  <span>HTML/CSS</span><span>JavaScript</span
-                  ><span>Bootstrap</span>
-                </div>
-              </div>
+          </div>
+          <div class="stack-row">
+            <span class="stack-key"><i class="fa-solid fa-server"></i>backend</span>
+            <div class="chips">
+              <span class="chip hl">Laravel</span><span class="chip hl">FastAPI</span><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">Sanctum / JWT</span><span class="chip">Reverb / WebSockets</span><span class="chip">Queues &amp; workers</span><span class="chip">Filament</span>
             </div>
-            <div class="project-card">
-              <div class="project-image">
-                <img
-                  src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&h=400&fit=crop"
-                  alt="Johnson Luxury Stay"
-                />
-                <div class="project-overlay">
-                  <div class="project-links">
-                    <a
-                      href="https://johnsonluxurystay.com/"
-                      target="_blank"
-                      class="project-link"
-                      title="Visit Site"
-                      ><i class="fa-solid fa-external-link"></i
-                    ></a>
-                  </div>
-                </div>
-              </div>
-              <div class="project-content">
-                <span class="project-type">Hospitality</span>
-                <h4>Johnson Luxury Stay</h4>
-                <p>
-                  Premium hospitality and accommodation website with room
-                  showcases and booking information.
-                </p>
-                <div class="project-tech">
-                  <span>HTML/CSS</span><span>JavaScript</span
-                  ><span>Responsive</span>
-                </div>
-              </div>
+          </div>
+          <div class="stack-row">
+            <span class="stack-key"><i class="fa-solid fa-database"></i>data</span>
+            <div class="chips">
+              <span class="chip hl">MySQL</span><span class="chip hl">PostgreSQL</span><span class="chip hl">Redis</span><span class="chip">TimescaleDB</span><span class="chip">MongoDB</span><span class="chip">SQLite</span><span class="chip">S3 / Spaces</span>
             </div>
-            <div class="project-card">
-              <div class="project-image">
-                <img
-                  src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?w=600&h=400&fit=crop"
-                  alt="Primelines Shipping"
-                />
-                <div class="project-overlay">
-                  <div class="project-links">
-                    <a
-                      href="https://primelinesl.com/"
-                      target="_blank"
-                      class="project-link"
-                      title="Visit Site"
-                      ><i class="fa-solid fa-external-link"></i
-                    ></a>
-                  </div>
-                </div>
-              </div>
-              <div class="project-content">
-                <span class="project-type">Logistics</span>
-                <h4>Primelines Shipping and Logistics</h4>
-                <p>
-                  Professional shipping and logistics company website with
-                  service information and tracking features.
-                </p>
-                <div class="project-tech">
-                  <span>HTML/CSS</span><span>JavaScript</span
-                  ><span>Bootstrap</span>
-                </div>
-              </div>
+          </div>
+          <div class="stack-row">
+            <span class="stack-key"><i class="fa-solid fa-cloud"></i>cloud &amp; devops</span>
+            <div class="chips">
+              <span class="chip hl">Docker</span><span class="chip hl">Kubernetes</span><span class="chip hl">GitHub Actions</span><span class="chip">DigitalOcean (DOKS)</span><span class="chip">AWS</span><span class="chip">nginx / Caddy</span><span class="chip">cert-manager</span><span class="chip">Prometheus</span><span class="chip">Linux</span><span class="chip">Vercel</span>
             </div>
-            <div class="project-card">
-              <div class="project-image">
-                <img
-                  src="https://images.unsplash.com/photo-1555244162-803834f70033?w=600&h=400&fit=crop"
-                  alt="Corporate Jollof"
-                />
-                <div class="project-overlay">
-                  <div class="project-links">
-                    <a
-                      href="https://corporatejollof.com/"
-                      target="_blank"
-                      class="project-link"
-                      title="Visit Site"
-                      ><i class="fa-solid fa-external-link"></i
-                    ></a>
-                  </div>
-                </div>
-              </div>
-              <div class="project-content">
-                <span class="project-type">Catering Service</span>
-                <h4>Corporate Jollof N More</h4>
-                <p>
-                  Event catering company website showcasing menu options,
-                  services, and booking information.
-                </p>
-                <div class="project-tech">
-                  <span>HTML/CSS</span><span>JavaScript</span
-                  ><span>Responsive</span>
-                </div>
-              </div>
+          </div>
+          <div class="stack-row">
+            <span class="stack-key"><i class="fa-solid fa-window-maximize"></i>frontend</span>
+            <div class="chips">
+              <span class="chip hl">React</span><span class="chip hl">Next.js</span><span class="chip">Inertia.js</span><span class="chip">TanStack Query</span><span class="chip">Zustand</span><span class="chip">Tailwind</span><span class="chip">Capacitor</span>
             </div>
-            <div class="project-card">
-              <div class="project-image">
-                <img
-                  src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600&h=400&fit=crop"
-                  alt="Ayoola Suite"
-                />
-                <div class="project-overlay">
-                  <div class="project-links">
-                    <a
-                      href="https://ayoolasuite.com/"
-                      target="_blank"
-                      class="project-link"
-                      title="Visit Site"
-                      ><i class="fa-solid fa-external-link"></i
-                    ></a>
-                  </div>
-                </div>
-              </div>
-              <div class="project-content">
-                <span class="project-type">Short-let Rentals</span>
-                <h4>Ayoola Suite and Apartments</h4>
-                <p>
-                  Shortlet apartment rental website with property listings,
-                  amenities, and reservation details.
-                </p>
-                <div class="project-tech">
-                  <span>HTML/CSS</span><span>JavaScript</span
-                  ><span>Bootstrap</span>
-                </div>
-              </div>
+          </div>
+          <div class="stack-row">
+            <span class="stack-key"><i class="fa-solid fa-plug"></i>integrations</span>
+            <div class="chips">
+              <span class="chip">Paystack</span><span class="chip">Stripe</span><span class="chip">Flutterwave</span><span class="chip">WhatsApp Cloud API</span><span class="chip">Infobip</span><span class="chip">SendGrid / Resend</span><span class="chip">Google OAuth &amp; Calendar</span><span class="chip">FCM</span>
             </div>
-            <div class="project-card">
-              <div class="project-image">
-                <img
-                  src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&h=400&fit=crop"
-                  alt="Goldtech Ethical Hacking"
-                />
-                <div class="project-overlay">
-                  <div class="project-links">
-                    <a
-                      href="https://goldtech.com.ng/Certified-Ethical-Hacking%20(CEH)/"
-                      target="_blank"
-                      class="project-link"
-                      title="Visit Site"
-                      ><i class="fa-solid fa-external-link"></i
-                    ></a>
-                  </div>
-                </div>
-              </div>
-              <div class="project-content">
-                <span class="project-type">Landing Page</span>
-                <h4>CEH Course Landing Page</h4>
-                <p>
-                  High-converting landing page for Certified Ethical Hacking
-                  course enrollment at Goldtech ICT.
-                </p>
-                <div class="project-tech">
-                  <span>HTML/CSS</span><span>JavaScript</span
-                  ><span>Conversion Optimized</span>
-                </div>
-              </div>
+          </div>
+          <div class="stack-row">
+            <span class="stack-key"><i class="fa-solid fa-brain"></i>ai / llm</span>
+            <div class="chips">
+              <span class="chip">OpenAI</span><span class="chip">Anthropic</span><span class="chip">NVIDIA NIM</span><span class="chip">Provider fallback &amp; routing</span><span class="chip">Prompt versioning</span><span class="chip">scikit-learn</span>
             </div>
-            <div class="project-card">
-              <div class="project-image">
-                <img
-                  src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&h=400&fit=crop"
-                  alt="Goldtech Solutions"
-                />
-                <div class="project-overlay">
-                  <div class="project-links">
-                    <a
-                      href="https://goldtech.com.ng/solutions/ng/"
-                      target="_blank"
-                      class="project-link"
-                      title="Visit Site"
-                      ><i class="fa-solid fa-external-link"></i
-                    ></a>
-                  </div>
-                </div>
-              </div>
-              <div class="project-content">
-                <span class="project-type">Tech Services</span>
-                <h4>Goldtech Solutions NG</h4>
-                <p>
-                  IT solutions company website showcasing technology services,
-                  training, and consultancy offerings.
-                </p>
-                <div class="project-tech">
-                  <span>HTML/CSS</span><span>JavaScript</span
-                  ><span>Bootstrap</span>
-                </div>
-              </div>
+          </div>
+          <div class="stack-row">
+            <span class="stack-key"><i class="fa-solid fa-list-check"></i>practices</span>
+            <div class="chips">
+              <span class="chip">PHPUnit / Pest</span><span class="chip">Vitest</span><span class="chip">REST API design</span><span class="chip">Multi-tenancy</span><span class="chip">RBAC</span><span class="chip">Idempotent webhooks</span><span class="chip">SOLID</span><span class="chip">Agile / async remote</span>
             </div>
           </div>
         </div>
       </div>
     </section>
-    <section class="section" id="contact">
+
+    <!-- ================= CREDENTIALS ================= -->
+    <section class="section" id="credentials">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-label">Get In Touch</span>
-          <h2>Lets Work Together</h2>
+          <span class="section-label"><span class="num">05</span> // credentials</span>
+          <h2>Education &amp; certifications</h2>
+        </div>
+        <div class="cred-grid reveal">
+          <div class="cred-card">
+            <h3><i class="fa-solid fa-graduation-cap"></i> education</h3>
+            <ul class="cred-list">
+              <li><div><span class="what">BSc Software Engineering</span><span class="where">Miva Open University</span></div><span class="when">2024 →</span></li>
+              <li><div><span class="what">HND Banking &amp; Finance</span><span class="where">Yaba College of Technology</span></div><span class="when">2017 – 2022</span></li>
+            </ul>
+          </div>
+          <div class="cred-card">
+            <h3><i class="fa-solid fa-certificate"></i> certifications</h3>
+            <ul class="cred-list">
+              <li><div><span class="what">Software Engineering</span><span class="where">ALX Africa</span></div><a class="when" href="assets/files/Nurudeens-ALXCert.pdf" target="_blank" rel="noopener">view ↗</a></li>
+              <li><div><span class="what">Advanced Laravel Development</span><span class="where">LinkedIn Learning</span></div><span class="when"></span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label"><span class="num">06</span> // contact</span>
+          <h2>Let's talk about your system.</h2>
           <p>
-            Have a project in mind? I am always open to discussing new
-            opportunities and ideas.
+            Hiring for backend, full-stack or platform work, or need a system
+            designed and shipped? I usually reply within 24 hours.
           </p>
         </div>
         <div class="contact-content reveal">
           <div class="contact-info">
-            <h3>Contact Information</h3>
-            <p>
-              Feel free to reach out through any of these channels. I typically
-              respond within 24 hours.
-            </p>
             <div class="contact-methods">
-              <a href="mailto:danijunurdeen@gmail.com" class="contact-method">
-                <div class="contact-method-icon">
-                  <i class="fa-solid fa-envelope"></i>
-                </div>
-                <div class="contact-method-text">
-                  <h5>Email</h5>
-                  <p>danijunurdeen@gmail.com</p>
-                </div>
-              </a>
-              <a href="tel:+2348109496122" class="contact-method">
-                <div class="contact-method-icon">
-                  <i class="fa-solid fa-phone"></i>
-                </div>
-                <div class="contact-method-text">
-                  <h5>Phone</h5>
-                  <p>+234 810 949 6122</p>
-                </div>
-              </a>
-              <div class="contact-method">
-                <div class="contact-method-icon">
-                  <i class="fa-solid fa-location-dot"></i>
-                </div>
-                <div class="contact-method-text">
-                  <h5>Location</h5>
-                  <p>Lagos, Nigeria</p>
-                </div>
-              </div>
+              <a href="mailto:danijunurdeen@gmail.com" class="contact-method"><span class="k">email</span><span class="v">danijunurdeen@gmail.com</span></a>
+              <a href="tel:+2348109496122" class="contact-method"><span class="k">phone</span><span class="v">+234 810 949 6122</span></a>
+              <div class="contact-method"><span class="k">location</span><span class="v">Lagos, Nigeria · remote</span></div>
+              <a href="assets/files/Nurudeen-Daniju-CV.pdf" class="contact-method" download><span class="k">cv</span><span class="v">Nurudeen-Daniju-CV.pdf ↓</span></a>
             </div>
             <div class="social-links">
-              <a
-                href="https://github.com/Dnurudeen"
-                target="_blank"
-                class="social-link"
-                title="GitHub"
-                ><i class="fa-brands fa-github"></i
-              ></a>
-              <a
-                href="https://www.linkedin.com/in/nur-deen-daniju-7894692a0"
-                target="_blank"
-                class="social-link"
-                title="LinkedIn"
-                ><i class="fa-brands fa-linkedin-in"></i
-              ></a>
-              <a
-                href="https://twitter.com/Ndaniju22"
-                target="_blank"
-                class="social-link"
-                title="Twitter/X"
-                ><i class="fa-brands fa-x-twitter"></i
-              ></a>
-              <a
-                href="https://www.instagram.com/daniju_deeney/"
-                target="_blank"
-                class="social-link"
-                title="Instagram"
-                ><i class="fa-brands fa-instagram"></i
-              ></a>
-              <a
-                href="https://www.facebook.com/N.Daniju/"
-                target="_blank"
-                class="social-link"
-                title="Facebook"
-                ><i class="fa-brands fa-facebook-f"></i
-              ></a>
+              <a href="https://github.com/Dnurudeen" target="_blank" rel="noopener" class="social-link" title="GitHub"><i class="fa-brands fa-github"></i></a>
+              <a href="https://www.linkedin.com/in/nurudeen-daniju-67a505286/" target="_blank" rel="noopener" class="social-link" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="https://twitter.com/Ndaniju22" target="_blank" rel="noopener" class="social-link" title="X / Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+              <a href="https://www.instagram.com/daniju_deeney/" target="_blank" rel="noopener" class="social-link" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+              <a href="https://www.facebook.com/N.Daniju/" target="_blank" rel="noopener" class="social-link" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
             </div>
           </div>
-          <form
-            class="contact-form"
-            action="https://formspree.io/f/xykdyrqv"
-            method="POST"
-          >
-            <div class="form-group">
-              <label for="name">Your Name</label>
-              <input
-                type="text"
-                id="name"
-                name="name"
-                placeholder="John Doe"
-                required
-              />
+          <form class="contact-form" action="https://formspree.io/f/xykdyrqv" method="POST">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">name</label>
+                <input type="text" id="name" name="name" placeholder="Jane Doe" required />
+              </div>
+              <div class="form-group">
+                <label for="email">email</label>
+                <input type="email" id="email" name="email" placeholder="jane@company.com" required />
+              </div>
             </div>
             <div class="form-group">
-              <label for="email">Email Address</label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                placeholder="john@example.com"
-                required
-              />
+              <label for="subject">subject</label>
+              <input type="text" id="subject" name="subject" placeholder="Backend role / project" required />
             </div>
             <div class="form-group">
-              <label for="subject">Subject</label>
-              <input
-                type="text"
-                id="subject"
-                name="subject"
-                placeholder="Project Discussion"
-                required
-              />
+              <label for="message">message</label>
+              <textarea id="message" name="message" placeholder="What are you building, and where can I help?" required></textarea>
             </div>
-            <div class="form-group">
-              <label for="message">Message</label>
-              <textarea
-                id="message"
-                name="message"
-                placeholder="Tell me about your project..."
-                required
-              ></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary" style="width: 100%">
-              <i class="fa-solid fa-paper-plane"></i>
-              Send Message
-            </button>
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> send message</button>
           </form>
         </div>
       </div>
     </section>
+
+    <!-- ================= FOOTER ================= -->
     <footer class="footer">
       <div class="container">
         <div class="footer-content">
-          <a href="#" class="footer-logo">N.Daniju</a>
+          <span>© <span id="year">2026</span> Nurudeen O. Daniju</span>
           <div class="footer-links">
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
+            <a href="#about">about</a>
+            <a href="#systems">systems</a>
+            <a href="#contact">contact</a>
           </div>
-          <p class="footer-copyright">
-            2026 Nurudeen O. Daniju. All rights reserved.
-          </p>
+          <span>hand-built · plain HTML, CSS &amp; JS</span>
         </div>
       </div>
     </footer>
+
     <a
       href="https://api.whatsapp.com/send?phone=2348109496122&text=Hello%20Nurudeen,%20I%20would%20like%20to%20discuss%20a%20project"
       class="whatsapp-float"
       target="_blank"
+      rel="noopener"
       title="Chat on WhatsApp"
+      aria-label="Chat on WhatsApp"
     >
       <i class="fa-brands fa-whatsapp"></i>
     </a>

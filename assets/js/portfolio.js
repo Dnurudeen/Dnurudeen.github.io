@@ -1,305 +1,285 @@
 /**
  * Portfolio JavaScript
- * Handles theme toggle, navigation, scroll effects, and animations
+ * Theme toggle, navigation, scroll reveal, system filters,
+ * hero terminal playback and impact counters.
  */
 
-// Theme Management
+const prefersReducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)",
+).matches;
+
+// Theme: dark by default, user choice persisted.
 const ThemeManager = {
   init() {
-    this.applySystemTheme();
-    this.bindThemeToggle();
-    this.watchSystemTheme();
-  },
-
-  applySystemTheme() {
-    const savedTheme = localStorage.getItem("theme");
-
-    if (savedTheme) {
-      document.documentElement.setAttribute("data-theme", savedTheme);
-    } else {
-      // Use system preference as default
-      const prefersDark = window.matchMedia(
-        "(prefers-color-scheme: dark)",
-      ).matches;
-      document.documentElement.setAttribute(
-        "data-theme",
-        prefersDark ? "dark" : "light",
-      );
-    }
-  },
-
-  toggleTheme() {
-    const currentTheme = document.documentElement.getAttribute("data-theme");
-    const newTheme = currentTheme === "dark" ? "light" : "dark";
-
-    document.documentElement.setAttribute("data-theme", newTheme);
-    localStorage.setItem("theme", newTheme);
-  },
-
-  bindThemeToggle() {
-    const toggleBtn = document.querySelector(".theme-toggle");
-    if (toggleBtn) {
-      toggleBtn.addEventListener("click", () => this.toggleTheme());
-    }
-  },
-
-  watchSystemTheme() {
-    window
-      .matchMedia("(prefers-color-scheme: dark)")
-      .addEventListener("change", (e) => {
-        // Only apply system theme if user hasn't set a preference
-        if (!localStorage.getItem("theme")) {
-          document.documentElement.setAttribute(
-            "data-theme",
-            e.matches ? "dark" : "light",
-          );
-        }
-      });
+    const btn = document.querySelector(".theme-toggle");
+    if (!btn) return;
+    btn.addEventListener("click", () => {
+      const root = document.documentElement;
+      const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      root.setAttribute("data-theme", next);
+      try {
+        localStorage.setItem("theme", next);
+      } catch (e) {
+        /* storage unavailable */
+      }
+    });
   },
 };
 
-// Navigation Management
+// Navigation: scrolled state, mobile menu, smooth anchor scroll, scroll-spy.
 const NavManager = {
   init() {
-    this.handleScroll();
+    this.navbar = document.querySelector(".navbar");
+    this.links = Array.from(document.querySelectorAll(".nav-links a"));
+    this.sections = this.links
+      .map((a) => document.querySelector(a.getAttribute("href")))
+      .filter(Boolean);
+
     this.bindMobileMenu();
     this.bindSmoothScroll();
+
+    let ticking = false;
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          this.onScroll();
+          ticking = false;
+        });
+      },
+      { passive: true },
+    );
+    this.onScroll();
   },
 
-  handleScroll() {
-    const navbar = document.querySelector(".navbar");
+  onScroll() {
+    this.navbar?.classList.toggle("scrolled", window.scrollY > 20);
 
-    window.addEventListener("scroll", () => {
-      if (window.scrollY > 50) {
-        navbar?.classList.add("scrolled");
-      } else {
-        navbar?.classList.remove("scrolled");
-      }
+    const y = window.scrollY + 120;
+    let current = "";
+    this.sections.forEach((section) => {
+      if (section.offsetTop <= y) current = section.id;
+    });
+    this.links.forEach((link) => {
+      link.classList.toggle("active", link.getAttribute("href") === `#${current}`);
     });
   },
 
   bindMobileMenu() {
-    const menuBtn = document.querySelector(".mobile-menu-btn");
-    const navLinks = document.querySelector(".nav-links");
+    const btn = document.querySelector(".mobile-menu-btn");
+    const menu = document.querySelector(".nav-links");
+    if (!btn || !menu) return;
 
-    if (menuBtn && navLinks) {
-      menuBtn.addEventListener("click", () => {
-        navLinks.classList.toggle("active");
-        menuBtn.classList.toggle("active");
-      });
+    const close = () => {
+      menu.classList.remove("active");
+      btn.classList.remove("active");
+      btn.setAttribute("aria-expanded", "false");
+    };
 
-      // Close menu when clicking a link
-      navLinks.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => {
-          navLinks.classList.remove("active");
-          menuBtn.classList.remove("active");
-        });
-      });
-    }
+    btn.setAttribute("aria-expanded", "false");
+    btn.addEventListener("click", () => {
+      const open = menu.classList.toggle("active");
+      btn.classList.toggle("active", open);
+      btn.setAttribute("aria-expanded", String(open));
+    });
+    menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", close));
   },
 
   bindSmoothScroll() {
     document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-      anchor.addEventListener("click", function (e) {
+      anchor.addEventListener("click", (e) => {
+        const href = anchor.getAttribute("href");
+        const target = href === "#" ? null : document.querySelector(href);
+        if (!target) return;
         e.preventDefault();
-        const target = document.querySelector(this.getAttribute("href"));
-        if (target) {
-          const offset = 80; // Account for fixed navbar
-          const targetPosition =
-            target.getBoundingClientRect().top + window.pageYOffset - offset;
-
-          window.scrollTo({
-            top: targetPosition,
-            behavior: "smooth",
-          });
-        }
+        const top = target.getBoundingClientRect().top + window.scrollY - 64;
+        window.scrollTo({ top, behavior: prefersReducedMotion ? "auto" : "smooth" });
       });
     });
   },
 };
 
-// Scroll Reveal Animation
+// Reveal-on-scroll.
 const ScrollReveal = {
   init() {
-    this.observeElements();
-  },
-
-  observeElements() {
     const elements = document.querySelectorAll(".reveal");
-
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+      elements.forEach((el) => el.classList.add("active"));
+      return;
+    }
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("active");
+            observer.unobserve(entry.target);
           }
         });
       },
-      {
-        threshold: 0.1,
-        rootMargin: "0px 0px -50px 0px",
-      },
+      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" },
     );
-
     elements.forEach((el) => observer.observe(el));
   },
 };
 
-// Project Tabs
-const ProjectTabs = {
+// System filters: items carry data-cat; groups hide when empty.
+const SystemFilter = {
   init() {
-    this.bindTabs();
+    this.buttons = document.querySelectorAll(".filter-btn");
+    this.items = document.querySelectorAll("#systems [data-cat]");
+    this.groups = document.querySelectorAll("#systems .sys-group");
+    if (!this.buttons.length) return;
+
+    this.buttons.forEach((btn) => {
+      const filter = btn.dataset.filter;
+      const count =
+        filter === "all"
+          ? document.querySelectorAll("#systems article[data-cat]").length
+          : filter === "client"
+            ? document.querySelectorAll("#systems tbody tr").length
+            : document.querySelectorAll(`#systems article[data-cat="${filter}"]`).length;
+      const badge = document.createElement("span");
+      badge.className = "count";
+      badge.textContent = count;
+      btn.appendChild(badge);
+
+      btn.setAttribute("aria-pressed", btn.classList.contains("active") ? "true" : "false");
+      btn.addEventListener("click", () => this.apply(btn));
+    });
   },
 
-  bindTabs() {
-    const tabBtns = document.querySelectorAll(".tab-btn");
-    const projectSections = document.querySelectorAll(
-      ".project-category-section",
-    );
+  apply(activeBtn) {
+    const filter = activeBtn.dataset.filter;
+    this.buttons.forEach((b) => {
+      const on = b === activeBtn;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
 
-    tabBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const target = btn.getAttribute("data-tab");
+    this.items.forEach((item) => {
+      const show = filter === "all" || item.dataset.cat === filter;
+      item.classList.toggle("is-hidden", !show);
+      if (show) item.classList.add("active"); // ensure revealed
+    });
 
-        // Update active tab
-        tabBtns.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-
-        // Show/hide sections
-        projectSections.forEach((section) => {
-          if (
-            target === "all" ||
-            section.getAttribute("data-category") === target
-          ) {
-            section.style.display = "block";
-          } else {
-            section.style.display = "none";
-          }
-        });
-      });
+    this.groups.forEach((group) => {
+      if (group.hasAttribute("data-cat")) return; // self-filtered above
+      const visible = group.querySelector("[data-cat]:not(.is-hidden)");
+      group.classList.toggle("is-hidden", !visible);
     });
   },
 };
 
-// Typing Effect (Optional - for hero text)
-const TypingEffect = {
+// Hero terminal: replays the static lines, typing the commands.
+const Terminal = {
   init() {
-    const element = document.querySelector(".typing-text");
-    if (!element) return;
+    const body = document.getElementById("terminal");
+    if (!body || prefersReducedMotion) return;
 
-    const texts = JSON.parse(element.getAttribute("data-texts") || "[]");
-    if (texts.length === 0) return;
+    const lines = Array.from(body.querySelectorAll(".line"));
+    const plan = lines.map((line) => {
+      const cmd = line.querySelector(".t-cmd");
+      return { line, cmd, text: cmd ? cmd.textContent : "" };
+    });
 
-    let textIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
+    plan.forEach(({ line, cmd }) => {
+      line.style.display = "none";
+      if (cmd) cmd.textContent = "";
+    });
 
-    const type = () => {
-      const currentText = texts[textIndex];
+    const cursor = document.createElement("span");
+    cursor.className = "t-cursor";
 
-      if (isDeleting) {
-        element.textContent = currentText.substring(0, charIndex - 1);
-        charIndex--;
-      } else {
-        element.textContent = currentText.substring(0, charIndex + 1);
-        charIndex++;
+    let i = 0;
+    const next = () => {
+      if (i >= plan.length) return;
+      const { line, cmd, text } = plan[i++];
+      line.style.display = "";
+
+      if (!cmd) {
+        setTimeout(next, line.classList.contains("last") ? 0 : 70);
+        return;
       }
 
-      let typeSpeed = isDeleting ? 50 : 100;
-
-      if (!isDeleting && charIndex === currentText.length) {
-        typeSpeed = 2000; // Pause at end
-        isDeleting = true;
-      } else if (isDeleting && charIndex === 0) {
-        isDeleting = false;
-        textIndex = (textIndex + 1) % texts.length;
-        typeSpeed = 500; // Pause before next word
-      }
-
-      setTimeout(type, typeSpeed);
+      cmd.after(cursor);
+      let c = 0;
+      const type = () => {
+        cmd.textContent = text.slice(0, ++c);
+        if (c < text.length) {
+          setTimeout(type, 38 + Math.random() * 40);
+        } else {
+          setTimeout(() => {
+            cursor.remove();
+            next();
+          }, 320);
+        }
+      };
+      setTimeout(type, 350);
     };
 
-    type();
+    // Start once the terminal is on screen.
+    const start = () => setTimeout(next, 400);
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          start();
+        }
+      });
+      io.observe(body);
+    } else {
+      start();
+    }
   },
 };
 
-// Counter Animation
+// Impact counters.
 const CounterAnimation = {
   init() {
     const counters = document.querySelectorAll(".counter");
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (
-            entry.isIntersecting &&
-            !entry.target.classList.contains("counted")
-          ) {
-            this.animateCounter(entry.target);
-            entry.target.classList.add("counted");
+          if (entry.isIntersecting) {
+            this.animate(entry.target);
+            observer.unobserve(entry.target);
           }
         });
       },
       { threshold: 0.5 },
     );
-
-    counters.forEach((counter) => observer.observe(counter));
+    counters.forEach((el) => observer.observe(el));
   },
 
-  animateCounter(element) {
-    const target = parseInt(element.getAttribute("data-target"));
-    const suffix = element.getAttribute("data-suffix") || "";
-    const duration = 2000;
-    const increment = target / (duration / 16);
-    let current = 0;
+  animate(el) {
+    const target = parseInt(el.dataset.target, 10);
+    const suffix = el.dataset.suffix || "";
+    const duration = 1400;
+    const start = performance.now();
+    const format = (n) => n.toLocaleString("en-US") + suffix;
 
-    const updateCounter = () => {
-      current += increment;
-      if (current < target) {
-        element.textContent = Math.floor(current) + suffix;
-        requestAnimationFrame(updateCounter);
-      } else {
-        element.textContent = target + suffix;
-      }
+    const step = (now) => {
+      const t = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = format(Math.round(target * eased));
+      if (t < 1) requestAnimationFrame(step);
     };
-
-    updateCounter();
+    requestAnimationFrame(step);
   },
 };
 
-// Initialize all modules
 document.addEventListener("DOMContentLoaded", () => {
   ThemeManager.init();
   NavManager.init();
   ScrollReveal.init();
-  ProjectTabs.init();
-  TypingEffect.init();
+  SystemFilter.init();
+  Terminal.init();
   CounterAnimation.init();
-});
 
-// Active nav link based on scroll position
-window.addEventListener("scroll", () => {
-  const sections = document.querySelectorAll("section[id]");
-  const navLinks = document.querySelectorAll(".nav-links a");
-
-  let current = "";
-
-  sections.forEach((section) => {
-    const sectionTop = section.offsetTop - 100;
-    const sectionHeight = section.offsetHeight;
-
-    if (
-      window.scrollY >= sectionTop &&
-      window.scrollY < sectionTop + sectionHeight
-    ) {
-      current = section.getAttribute("id");
-    }
-  });
-
-  navLinks.forEach((link) => {
-    link.classList.remove("active");
-    if (link.getAttribute("href") === `#${current}`) {
-      link.classList.add("active");
-    }
-  });
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
 });
